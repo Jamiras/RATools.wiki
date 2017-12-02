@@ -98,14 +98,14 @@ A function is a reusable piece of code that may have slightly different behavior
 
 A function may return anything that can be assigned to a variable (numerical or string constants, or an expression to be evaluated later)
 
+This shorthand defines a function that just returns the specified expression.
+
 * `function name(parameters) => expression`
 
-This shorthand defines a function that just returns the specified expression.
+Functions are called by using the function name in an expression. Parameters may be passed by index or key.
 
 * `variable = name(parameter1, parameter2)`
 * `variable = name(p1 = parameter1, p2 = parameter2)`
-
-Functions are called by using the function name in an expression. Parameters may be passed by index or key.
 
 ## Loops
 * `for key in dictionary { code }`
