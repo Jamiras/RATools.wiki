@@ -56,11 +56,17 @@ Would be interpreted as:
 `(((N + (M * A)) < B) && (C > X)) || (((D / G) * H) > (Y + Z))`
 
 It is particularly important to understand how this affects the creation of alt groups:
+
 `A == N && B == X || B == Y`
+
 Because AND has higher precedence than OR, the interpreter sees:
+
 `(A == N && B == X) || (B == Y)`
-Which is two alt groups and no core group. An achievement must have a core group, so this will generate a parsing error.You can use parentheses to force a different order. What was intended was:
+
+Which is two alt groups and no core group. An achievement must have a core group, so this will generate a parsing error. You can use parentheses to force a different order. What was intended was:
+
 `A == N && (B == X || B == Y)`
+
 Here, `A == N` becomes the core group and there are two alt groups: `B == X` and `B == Y`.
 
 ## Variables
