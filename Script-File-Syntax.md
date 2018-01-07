@@ -19,6 +19,7 @@
 * `left - right` - subtracts the second value from the first value
 * `left * right` - multiplies numerical values
 * `left / right` - divides the first value by the second value, the remainder is discarded
+* `left % right` - calculates the remainder when the first value is divided by the second value
 
 ## Comparisons
 * `left == right` - the two values are equal
@@ -42,7 +43,7 @@
 #### Order of Operations
 Operators are evaluated in this order (within a level, operators are evaluated left to right as they're read from the expression):
 * Parentheses
-* Multiplication and division
+* Multiplication, division, and modulus
 * Addition and subtraction
 * Comparisons
 * Not
