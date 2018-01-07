@@ -88,7 +88,7 @@ Variables may not be referenced before they are defined.
 * `name = { key: value, key: value }`
 
 A dictionary is a special type of variable that maps integer values to other values - typically string constants.
-`key` may be a numerical constant or a variable that evaluates to a numerical constant.
+`key` may be a numerical constant or a variable or function call that evaluates to a numerical constant.
 
 Dictionaries can be accessed or modified using square brackets: `value = name[key]`. `name[key] = value`
 
