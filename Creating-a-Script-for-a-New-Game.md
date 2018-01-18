@@ -5,19 +5,22 @@ This downloads the existing achievements and code notes from the server.
 * You will probably have added some of your own code notes before you start writing the script, but many can be added while you are writing the script.
 
 #### Create the script file
-* Create a new file for the game: `mygame.txt`
-* Add the standard header:
-```
-// My Game
-// #ID = <id>
-```
-* I typically also include the md5 I'm developing against:
-```
-// md5: abcdef0123456789abcdef - US
-```
+* Select "New Script" from the RATools File menu
+* Enter the Game ID and hit Search
+* Create helper functions for any addresses where code notes were found that you think you might use.
+* Press the Create Button
+* Enter a file name and press Save
 
 ## Populate the script file
 This part of the process varies from developer to developer. You can do one achievement at a time, or attempt to flesh out the entire game. This is just one suggested process:
+
+### Note the MD5 you're developing against.
+* I typically do this with a comment just after the header:
+```
+// Game Title
+// #ID=1234
+// md5: abcdef0123456789abcdef - US
+```
 
 #### Build an outline
 Play through the game and outline the achievements.
