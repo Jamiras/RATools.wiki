@@ -35,11 +35,11 @@
     )
     ```
 7. Switch back to RATools. Use `Compile Achievements` to select the file you created. 
-8. All of the achievements should now have a 'G' next to their name to indicate that they were generated from the processed script file. 
-9. The modified achievement should have a red 'C*' next to its name indicating that the generated value differs from the Core version.
+8. All of the achievements should now have a small empty circle to their left to indicate that they were generated from the processed script file, but do not exist in the Local achievements collection. If only dumped some of the achievements, the ones that aren't in the script will be slightly grayed out.
+9. The modified achievement should have a half circle to its left indicating that the generated value differs from the Core version, an it does not exist in the Local achievements collection.
     * If you view the achievement, you'll see a side-by-side diff comparing the core implementation to the generated one.
-    * The items on the left are in `Core`. The items in the right were `Generated`. You should see a bunch of stuff in `Core` that isn't in Generate to reflect the requirements we removed.
-10. Right+click on the modified achievement and select `Update Local`, which will write the generated achievement to the "1995-User.txt" file, which the emulator uses for `Local Achievement` development.
+    * The items on the left are were `Generated`. The items in the right are in `Core`. You should see a bunch of stuff in `Core` that isn't in `Generated` to reflect the requirements we removed.
+10. Right+click on the modified achievement and select `Update Local`. This will write the generated achievement to the "1995-User.txt" file, which the emulator uses for `Local Achievement` development.
 11. In the emulator, refresh the user achievements for the game. Depending on your toolkit version, you could use the `Refresh from Disk` button or reload the game from the `Recent` menu.
     * The modified generated achievement should appear in the `Local Achievements` list.
     * The other generated achievements will not appear in the `Local Achievements` list unless you also `Update Local` for them.
@@ -48,7 +48,7 @@
     * If it is not behaving correctly, you should modify the script, recompile it, update local, refresh the emulator, and try again. Repeat as many times as necessary.
 13. Once you feel the changes are correct, view the achievement in RATools and update the original achievement (in `Core`) with the modifications.
     * **_NOTE_: Do not update the demo achievement in Core. This particular achievement is working correctly. The remaining steps are informational, and only apply if you're actually fixing a broken achievement!**
-    * Unfortunately, RATools does not currently support writing the updated achievement directly to the server, and there's no way to update the local `Core` list without committing to server.
+    * Unfortunately, RATools does not currently support writing the updated achievement directly to the server, and there is no way to update the local `Core` list without committing to server.
     * This is actually preferred so we can do another round of testing before committing.
 14. Activate the modified achievement in `Core` and test it.
     * If it is not behaving correctly, make sure the definition matches the values in RATools.
