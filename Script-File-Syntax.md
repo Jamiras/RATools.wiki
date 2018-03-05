@@ -84,6 +84,11 @@ Variables within a function (including function parameters) are only accessible 
 Variables outside a function may be used inside or outside of functions. 
 Variables may not be referenced before they are defined.
 
+#### Arrays
+* `name = [ value1, value2 ]`
+
+An array is a variable that stores multiple values. Arrays are accessed using square brackets. Indices are zero-based, so to access the first item of the array, use `name[0]`.
+
 #### Dictionaries
 * `name = { key: value, key: value }`
 
@@ -112,6 +117,14 @@ Functions are called by using the function name in an expression. Parameters may
 * `for key in dictionary { code }`
 
 Executes the specified code for each key in the provided dictionary.
+
+* `for item in array { code }`
+
+Executes the specified code for each item in the provided array.
+
+* `for index in range(start, stop, [step]) { code }`
+
+Executes the specified code for each integer in the inclusive range between `start` and `stop`. If `step` is not specified, it's value is 1. `range(1, 5)` is equivalent to `[1,2,3,4,5]` and `range(1, 5, 2)` is equivalent to `[1,3,5]`.
 
 ## If/Else
 * `if (condition) { code }`
@@ -171,6 +184,22 @@ stages = { 1: "Downtown", 2: "Sewers" }
 rich_presence_display("{0}, {1} lives",
     rich_presence_lookup("Stage", stage(), stages),
     rich_presence_value("Lives", lives())
+)
+```
+
+#### Conditional Rich Presence
+
+* `rich_presence_conditional_display(condition, format_string, parameters...)`
+
+Defines a conditional Rich Presence display string. When executing the Rich Presence script, each condition is examined in order. If the condition is matched, that display string will be used. If no conditions are matched, the default display string will be used. You must still provide a default display string by calling `rich_presence_display`.
+
+Has the same structure as `rich_presence_display` with the additional `condition` parameter. `condition` must evaluate to one or more conditions.
+
+```
+rich_presence_conditional_display(is_title_screen(), "Title Screen")
+rich_presence_display("Playing Battle {0} in {1}", 
+    rich_presence_value("Battle", current_level()),
+    rich_presence_lookup("Landscape", current_landscape(), landscapes)
 )
 ```
 
