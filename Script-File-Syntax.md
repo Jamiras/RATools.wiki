@@ -185,6 +185,8 @@ Achievement triggers support four special helper functions:
 * ```never(comparison)``` - this becomes a ResetIf - if the comparison is ever true, any HitCounts in the achievement are reset to 0. 
 * ```unless(comparison)``` - this becomes a PauseIf - the achievement is not processed while this condition is true.
 
+`comparison` must be series of AND'd conditions. If a series of OR'd conditions is passed to `repeated` or `once`, the result is a chain of AddHits conditions with the specified HitCount appearing on the final condition.
+
 ## Defining Rich Presence
 * `rich_presence_display(format_string, parameters...)`
 
