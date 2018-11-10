@@ -137,6 +137,28 @@ Allows arbitrary execution of code. Typically used inside functions or loops to 
 
 Anytime the interpreter finds a double slash, the rest of the current line is ignored.
 
+## Special functions
+* `always_true()`
+
+Defines the clause "1==1". Typically only used to move a PauseIf/ResetIf to an alt group:
+
+`byte(0x1234) == 8 && (always_true() || (never(byte(0x2345) == 12) && unless(byte(0x3456) == 6)))`
+
+This allows the achievement (core group) to trigger while the `never` is paused by the `unless`.
+
+* `always_false()`
+
+Defines the clause "0==1". Typically used for constructing  alt chains:
+
+```
+trigger = always_false()
+for test in tests
+    trigger = trigger || test
+achievement(..., trigger = trigger)
+```
+
+If more than two alt groups exist, the `always_false` group will be removed from the final achievement code, but you can't OR conditions together without a starting condition.
+
 ## Defining Achievements
 * `achievement(title, description, points, trigger)`
 
@@ -170,12 +192,21 @@ Defines the Rich Presence script. Only one string may be defined per script - if
 
 `format_string` is a string with zero or more placeholders that will be evaluated by the emulator at runtime.
 For each placeholder a parameter must be defined using the `rich_presence_` helper functions:
-* `rich_presence_value(name, expression)`
+* `rich_presence_value(name, expression, format)`
 * `rich_presence_lookup(name, expression, dictionary)`
 
 `name` is the name to associate to the placeholder. 
+
 `expression` is a memory accessor, arithmetic expression, or a function that evaluates to a memory access or arithmetic expression.
+
 `dictionary` is the key to value map used to convert the result of `expression` into a string.
+
+`format` is one of the following:
+* `VALUE` - number (default)
+* `SECS` - the value is a number of seconds that should be formatted as MM:SS
+* `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
+* `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
+* `MILLISECS` - the value is a number of hundredths of a second and should be displays as `MM:SS.FFF`
 
 ```
 function lives() => byte(0x05D4) + 1
@@ -204,13 +235,20 @@ rich_presence_display("Playing Battle {0} in {1}",
 ```
 
 ## Defining Leaderboards
-* `leaderboard(title, description, start, cancel, submit, value)`
+* `leaderboard(title, description, start, cancel, submit, value, format)`
 
 Defines a Leaderboard script. `title` and `description` must be strings.
 
 `start`, `cancel`, and `submit` are trigger expressions similar to the `achievement`'s `trigger` parameter, except OR conditions (`||`) are not supported.
 
 `value` is a memory accessor, arithmetic expression, or a function that evaluates to a memory access or arithmetic expression.
+
+`format` is one of the following:
+* `VALUE` - number (default)
+* `SECS` - the value is a number of seconds that should be formatted as MM:SS
+* `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
+* `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
+* `MILLISECS` - the value is a number of hundredths of a second and should be displays as `MM:SS.FFF`
 
 
 
