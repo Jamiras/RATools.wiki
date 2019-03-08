@@ -160,10 +160,12 @@ achievement(..., trigger = trigger)
 If more than two alt groups exist, the `always_false` group will be removed from the final achievement code, but you can't OR conditions together without a starting condition.
 
 ## Defining Achievements
-* `achievement(title, description, points, trigger)`
+* `achievement(title, description, points, trigger, [id], [published], [modified], [badge])`
 
 Defines a new achievement with the specified `title` (string), `description` (string), `points` (integer), and `trigger`.
 `trigger` is an expression with one or more comparisons. 
+
+`id`, `published`, `modified`, and `badge` are optional parameters populated when generating a script from existing achievements. `id` is the achievement ID, and if provided when calling the `achievement` function, will generate a local achievement definition that the toolkit will merge into the existing achievement instead of putting as a separate local achievement. `badge` can be used to specify the image associated to the achievement. The others are used to document properties of the achievement, but are not used by the editor.
 
 ```
 function current_board() => byte(0x0088)
