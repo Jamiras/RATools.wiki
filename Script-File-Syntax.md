@@ -10,6 +10,7 @@
 * `bit5(address)` - the sixth least significant bit of the specified address
 * `bit6(address)` - the seventh least significant bit of the specified address
 * `bit7(address)` - the most significant bit of the specified address
+* `bit(index, address)` - the `index`th bit of the specified address (`index` must be between 0 and 31)
 * `low4(address)` - the four least significant bits of the specified address
 * `high4(address)` - the four most significant bits of the specified address
 * `prev(accessor(address))` - the value of the specified address from the previous frame (_accessor_ is one of the above - i.e. `byte`)
@@ -64,7 +65,7 @@ Because AND has higher precedence than OR, the interpreter sees:
 
 `(A == N && B == X) || (B == Y)`
 
-Which is two alt groups and no core group. An achievement must have a core group, so this will generate a parsing error. You can use parentheses to force a different order. What was intended was:
+Which is two alt groups and no core group. An achievement must have a core group, so this an `always_true` core group will be generated. You can use parentheses to force a different order. What was intended was:
 
 `A == N && (B == X || B == Y)`
 
@@ -102,7 +103,7 @@ Dictionaries can be accessed or modified using square brackets: `value = name[ke
 
 A function is a reusable piece of code that may have slightly different behavior controlled by parameters that are passed to the function.
 
-A function may return anything that can be assigned to a variable (numerical or string constants, or an expression to be evaluated later)
+A function may `return` anything that can be assigned to a variable (numerical or string constants, or an expression to be evaluated later)
 
 This shorthand defines a function that just returns the specified expression.
 
@@ -185,9 +186,9 @@ Achievement triggers support four special helper functions:
 * ```repeated(count, comparison)``` - adds a HitCount to the condition - the specified comparison must be true for `count` frames to trigger the achievement
 * ```once(comparison)``` - shorthand for ```repeated(1, comparison)``` - the specified comparison must have been true at one point, but is not required to currently be true to trigger the achievement.
 * ```never(comparison)``` - this becomes a ResetIf - if the comparison is ever true, any HitCounts in the achievement are reset to 0. 
-* ```unless(comparison)``` - this becomes a PauseIf - the achievement is not processed while this condition is true.
+* ```unless(comparison)``` - this becomes a PauseIf - the group containing the PauseIf is not processed while this condition is true.
 
-`comparison` does not support logical operators, except in the case of OR with `repeated` and `once`, for which the result is a chain of AddHits conditions with the specified HitCount appearing on the final condition.
+`comparison` may be a series of OR'd conditions. This will cause `repeated` and `once` to generate a series of AddHits conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
 
 ## Defining Rich Presence
 * `rich_presence_display(format_string, parameters...)`
