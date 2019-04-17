@@ -65,7 +65,7 @@ Because AND has higher precedence than OR, the interpreter sees:
 
 `(A == N && B == X) || (B == Y)`
 
-Which is two alt groups and no core group. An achievement must have a core group, so this an `always_true` core group will be generated. You can use parentheses to force a different order. What was intended was:
+Which is two alt groups and no core group. An achievement must have a core group, so an `always_true` core group will be generated. You can use parentheses to force a different order. What was intended was:
 
 `A == N && (B == X || B == Y)`
 
