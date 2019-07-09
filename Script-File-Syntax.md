@@ -14,6 +14,7 @@
 * `low4(address)` - the four least significant bits of the specified address
 * `high4(address)` - the four most significant bits of the specified address
 * `prev(accessor(address))` - the value of the specified address from the previous frame (_accessor_ is one of the above - i.e. `byte`)
+* `prior(accessor(address))` - the last differing value of the specified address (_accessor_ is one of the above - i.e. `byte`)
 
 ## Arithmetic Operations
 * `left + right` - adds numerical values or concatenates string values
@@ -30,9 +31,7 @@
 * `left < right` - the first value is less than the second value
 * `left <= right` - the first value is less than or equal to the second value
 
-`left` must be a memory address or a function that evaluates to a memory address
-
-`right` may be a memory address, a constant, or a function that evaluates to a memory address or constant
+`left` and `right` must be a memory address, a constant, or a function that evaluates to a memory address or constant
 
 #### Logical Comparisons
 * `left && right` - both conditions must be true
@@ -80,9 +79,13 @@ Here, `A == N` becomes the core group and there are two alt groups: `B == X` and
 The expression will not be evaluated until the variable is used, which allows variables to be assigned to function calls, memory accessors, or logical comparisons to be evaluated later.
 
 Variables allow storage of values for for later use. 
+
 They may be assigned constant or calculated values. 
+
 Variables within a function (including function parameters) are only accessible within the function. 
+
 Variables outside a function may be used inside or outside of functions. 
+
 Variables may not be referenced before they are defined.
 
 #### Arrays
@@ -105,7 +108,7 @@ A function is a reusable piece of code that may have slightly different behavior
 
 A function may `return` anything that can be assigned to a variable (numerical or string constants, or an expression to be evaluated later)
 
-This shorthand defines a function that just returns the specified expression.
+This shorthand defines a function that just returns the specified expression:
 
 * `function name(parameters) => expression`
 
@@ -183,12 +186,12 @@ Because all functions are inlined and evaluated on use, this expands to:
 trigger = byte(0x0088) == 0x8B && byte(0x008C) == 0 && byte(0x0573) >= 0xF6
 ```
 Achievement triggers support four special helper functions:
-* ```repeated(count, comparison)``` - adds a HitCount to the condition - the specified comparison must be true for `count` frames to trigger the achievement
+* ```repeated(count, comparison)``` - adds a HitCount to the condition - the specified comparison must be true for `count` frames to trigger the achievement. The frames do not have to be consecutive.
 * ```once(comparison)``` - shorthand for ```repeated(1, comparison)``` - the specified comparison must have been true at one point, but is not required to currently be true to trigger the achievement.
-* ```never(comparison)``` - this becomes a ResetIf - if the comparison is ever true, any HitCounts in the achievement are reset to 0. 
+* ```never(comparison)``` - this becomes a ResetIf - if the comparison is ever true, all HitCounts in the achievement are reset to 0. 
 * ```unless(comparison)``` - this becomes a PauseIf - the group containing the PauseIf is not processed while this condition is true.
 
-`comparison` may be a series of OR'd conditions. This will cause `repeated` and `once` to generate a series of AddHits conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
+`comparison` may be a series of AND'd or OR'd conditions. This will cause `repeated` and `once` to generate a series of AddHits and AndNext conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
 
 ## Defining Rich Presence
 * `rich_presence_display(format_string, parameters...)`
@@ -202,7 +205,7 @@ For each placeholder a parameter must be defined using the `rich_presence_` help
 
 `name` is the name to associate to the placeholder. 
 
-`expression` is a memory accessor, arithmetic expression, or a function that evaluates to a memory access or arithmetic expression.
+`expression` is a memory accessor, arithmetic expression, or a function that evaluates to a memory accessor or arithmetic expression.
 
 `dictionary` is the key to value map used to convert the result of `expression` into a string.
 
@@ -211,7 +214,7 @@ For each placeholder a parameter must be defined using the `rich_presence_` help
 * `SECS` - the value is a number of seconds that should be formatted as MM:SS
 * `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
 * `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
-* `MILLISECS` - the value is a number of hundredths of a second and should be displays as `MM:SS.FFF`
+* `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
 
 ```
 function lives() => byte(0x05D4) + 1
@@ -229,7 +232,7 @@ rich_presence_display("{0}, {1} lives",
 
 Defines a conditional Rich Presence display string. When executing the Rich Presence script, each condition is examined in order. If the condition is matched, that display string will be used. If no conditions are matched, the default display string will be used. You must still provide a default display string by calling `rich_presence_display`.
 
-Has the same structure as `rich_presence_display` with the additional `condition` parameter. `condition` must evaluate to one or more conditions.
+This function has the same structure as `rich_presence_display` with the additional `condition` parameter. `condition` must evaluate to one or more comparisons.
 
 ```
 rich_presence_conditional_display(is_title_screen(), "Title Screen")
@@ -242,18 +245,15 @@ rich_presence_display("Playing Battle {0} in {1}",
 ## Defining Leaderboards
 * `leaderboard(title, description, start, cancel, submit, value, format)`
 
-Defines a Leaderboard script. `title` and `description` must be strings.
+Defines a Leaderboard. `title` and `description` must be strings.
 
-`start`, `cancel`, and `submit` are trigger expressions similar to the `achievement`'s `trigger` parameter, except OR conditions (`||`) are not supported.
+`start`, `cancel`, and `submit` are trigger expressions similar to the `achievement`'s `trigger` parameter.
 
-`value` is a memory accessor, arithmetic expression, or a function that evaluates to a memory access or arithmetic expression.
+`value` is a memory accessor, arithmetic expression, or a function that evaluates to a memory accessor or arithmetic expression.
 
 `format` is one of the following:
 * `VALUE` - number (default)
 * `SECS` - the value is a number of seconds that should be formatted as MM:SS
 * `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
 * `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
-* `MILLISECS` - the value is a number of hundredths of a second and should be displays as `MM:SS.FFF`
-
-
-
+* `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
