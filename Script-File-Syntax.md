@@ -201,13 +201,15 @@ Defines the Rich Presence script. Only one string may be defined per script - if
 `format_string` is a string with zero or more placeholders that will be evaluated by the emulator at runtime.
 For each placeholder a parameter must be defined using the `rich_presence_` helper functions:
 * `rich_presence_value(name, expression, format)`
-* `rich_presence_lookup(name, expression, dictionary)`
+* `rich_presence_lookup(name, expression, dictionary, fallback)`
 
 `name` is the name to associate to the placeholder. 
 
 `expression` is a memory accessor, arithmetic expression, or a function that evaluates to a memory accessor or arithmetic expression.
 
 `dictionary` is the key to value map used to convert the result of `expression` into a string.
+
+`fallback` is an optional parameter that tells the display string what to display if the value isn't found in the dictionary. Default is empty string "".
 
 `format` is one of the following:
 * `VALUE` - number (default)
