@@ -1,6 +1,7 @@
 ## Accessing Memory
 * `byte(address)` - the 8-bit value at the specified address
 * `word(address)` - the 16-bit value at the specified address
+* `tbyte(address)` - the 24-bit value at the specified address
 * `dword(address)` - the 32-bit value at the specified address
 * `bit0(address)` - the least significant bit of the specified address
 * `bit1(address)` - the second least significant bit of the specified address
@@ -213,10 +214,12 @@ For each placeholder a parameter must be defined using the `rich_presence_` help
 
 `format` is one of the following:
 * `VALUE` - number (default)
-* `SECS` - the value is a number of seconds that should be formatted as MM:SS
+* `SECS` - the value is a number of seconds that should be formatted as `MM:SS`
 * `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
 * `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
 * `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
+* `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
+* `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
 
 ```
 function lives() => byte(0x05D4) + 1
@@ -255,7 +258,9 @@ Defines a Leaderboard. `title` and `description` must be strings.
 
 `format` is one of the following:
 * `VALUE` - number (default)
-* `SECS` - the value is a number of seconds that should be formatted as MM:SS
+* `SECS` - the value is a number of seconds that should be formatted as `MM:SS`
 * `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
 * `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
 * `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
+* `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
+* `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
