@@ -186,13 +186,14 @@ Because all functions are inlined and evaluated on use, this expands to:
 ```
 trigger = byte(0x0088) == 0x8B && byte(0x008C) == 0 && byte(0x0573) >= 0xF6
 ```
-Achievement triggers support four special helper functions:
+Achievement triggers support five special helper functions:
 * ```repeated(count, comparison)``` - adds a HitCount to the condition - the specified comparison must be true for `count` frames to trigger the achievement. The frames do not have to be consecutive.
 * ```once(comparison)``` - shorthand for ```repeated(1, comparison)``` - the specified comparison must have been true at one point, but is not required to currently be true to trigger the achievement.
 * ```never(comparison)``` - this becomes a ResetIf - if the comparison is ever true, all HitCounts in the achievement are reset to 0. 
 * ```unless(comparison)``` - this becomes a PauseIf - the group containing the PauseIf is not processed while this condition is true.
+* ```measured(comparison)``` - this adds a Measured flag to the comparison. If the comparison is `repeated`, the measurement will be the current number of hits out of the repeated target. Otherwise, the measurement will be the left side value out of the right side value (regardless of the comparison operation). Measurements are displayed in the overlay and have no effect on the behavior of the achievement.
 
-`comparison` may be a series of AND'd or OR'd conditions. This will cause `repeated` and `once` to generate a series of AddHits and AndNext conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
+`comparison` may be a series of AND'd or OR'd conditions. This will cause `repeated`, `once`, and `measured` to generate a series of AddHits and AndNext conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
 
 ## Defining Rich Presence
 * `rich_presence_display(format_string, parameters...)`
