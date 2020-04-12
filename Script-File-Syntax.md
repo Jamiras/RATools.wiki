@@ -164,6 +164,19 @@ achievement(..., trigger = trigger)
 
 If more than two alt groups exist, the `always_false` group will be removed from the final achievement code, but you can't OR conditions together without a starting condition.
 
+* `format(format_string, parameters...)`
+
+Builds a string by inserting `parameters` into placeholders in the `format_string`.
+
+For example:
+```
+stage_names = {
+    1: "Downtown"
+}
+stage_1_label = format("Stage {0} - {1}", 1, stage_names[1])
+```
+Would set `stage_1_label` to "Stage 1 - Downtown"
+
 ## Defining Achievements
 * `achievement(title, description, points, trigger, [id], [published], [modified], [badge])`
 
@@ -200,7 +213,7 @@ Achievement triggers support five special helper functions:
 
 Defines the Rich Presence script. Only one string may be defined per script - if called multiple times, the last one will win.
 
-`format_string` is a string with zero or more placeholders that will be evaluated by the emulator at runtime.
+`format_string` is a string with zero or more placeholders that will be evaluated by the emulator at runtime. Uses the same syntax as the `format` function.
 For each placeholder a parameter must be defined using the `rich_presence_` helper functions:
 * `rich_presence_value(name, expression, format)`
 * `rich_presence_lookup(name, expression, dictionary, fallback)`
@@ -260,8 +273,8 @@ Defines a Leaderboard. `title` and `description` must be strings.
 `format` is one of the following:
 * `VALUE` - number (default)
 * `SECS` - the value is a number of seconds that should be formatted as `MM:SS`
-* `FRAMES` - the value is a number of frames that should be converted to seconds and displayed as `MM:SS`
-* `POINTS` - the value should be displayed as a six digit score value followed by the word 'POINTS'
+* `FRAMES` - the value is divided by 60 and displayed as `MM:SS`
+* `POINTS` - the value should be displayed as a zero-padded six digit number
 * `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
 * `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
 * `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
