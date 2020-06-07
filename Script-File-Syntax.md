@@ -16,6 +16,7 @@
 * `high4(address)` - the four most significant bits of the specified address
 * `prev(accessor(address))` - the value of the specified address from the previous frame (_accessor_ is one of the above - i.e. `byte`)
 * `prior(accessor(address))` - the last differing value of the specified address (_accessor_ is one of the above - i.e. `byte`)
+* `bitcount(accessor(address))` - the number of non-zero bits at the specified address (_accessor_ is one of the above - i.e. `byte`)
 
 ## Arithmetic Operations
 * `left + right` - adds numerical values or concatenates string values
@@ -93,6 +94,14 @@ Variables may not be referenced before they are defined.
 * `name = [ value1, value2 ]`
 
 An array is a variable that stores multiple values. Arrays are accessed using square brackets. Indices are zero-based, so to access the first item of the array, use `name[0]`.
+
+* `array_push(array, value)`
+
+Appends `value` to the end of the array.
+
+* `array_pop(array)`
+
+Removes and returns the last `value` from an array. If the array is empty, integer 0 is returned. You can use `length()` to determine if the array is empty before calling `array_pop`.
 
 #### Dictionaries
 * `name = { key: value, key: value }`
@@ -177,6 +186,10 @@ stage_1_label = format("Stage {0} - {1}", 1, stage_names[1])
 ```
 Would set `stage_1_label` to "Stage 1 - Downtown"
 
+* `length(object)`
+
+Returns the number of elements in a dictionary or array, or the number of characters in a string.
+
 ## Defining Achievements
 * `achievement(title, description, points, trigger, [id], [published], [modified], [badge])`
 
@@ -199,14 +212,15 @@ Because all functions are inlined and evaluated on use, this expands to:
 ```
 trigger = byte(0x0088) == 0x8B && byte(0x008C) == 0 && byte(0x0573) >= 0xF6
 ```
-Achievement triggers support five special helper functions:
+Achievement triggers support six special helper functions:
 * ```repeated(count, comparison)``` - adds a HitCount to the condition - the specified comparison must be true for `count` frames to trigger the achievement. The frames do not have to be consecutive.
 * ```once(comparison)``` - shorthand for ```repeated(1, comparison)``` - the specified comparison must have been true at one point, but is not required to currently be true to trigger the achievement.
-* ```never(comparison)``` - this becomes a ResetIf - if the comparison is ever true, all HitCounts in the achievement are reset to 0. 
-* ```unless(comparison)``` - this becomes a PauseIf - the group containing the PauseIf is not processed while this condition is true.
-* ```measured(comparison)``` - this adds a Measured flag to the comparison. If the comparison is `repeated`, the measurement will be the current number of hits out of the repeated target. Otherwise, the measurement will be the left side value out of the right side value (regardless of the comparison operation). Measurements are displayed in the overlay and have no effect on the behavior of the achievement.
+* ```tally(count, comparisons)``` - adds a HitCount to the condition where multiple conditions may be true in the same frame. `comparison` may be an array of conditions, or multiple conditions passed as individual parameters. Each condition that is true on each frame will tally a HitCount. Multiple HitCounts may be tallied in the same frame. The overall tally must reach `count` to trigger the achievement.
+* ```never(comparison)``` - this becomes a ResetIf. If the comparison is ever true, all HitCounts in the achievement are reset to 0. 
+* ```unless(comparison)``` - this becomes a PauseIf. The group containing the PauseIf is not processed while this condition is true.
+* ```measured(comparison, [when])``` - this adds a Measured flag to the comparison. If the comparison is `repeated`, the measurement will be the current number of hits out of the repeated target. Otherwise, the measurement will be the left side value out of the right side value (regardless of the comparison operation). Measurements are displayed in the overlay and have no effect on the behavior of the achievement. Use the `when` parameter to specify a secondary condition that must be true for the Measured value to be reported (i.e. for achievements where the player must be using a specific character). If the `when` condition is false, the Measured value will be 0, regardless of the values in the associated memory. Also note that the `when` condition must be true for the achievement to trigger.
 
-`comparison` may be a series of AND'd or OR'd conditions. This will cause `repeated`, `once`, and `measured` to generate a series of AddHits and AndNext conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
+`comparison` may be a series of AND'd or OR'd conditions. This will cause `repeated`, `once`, and `measured` to generate a series of OrNext and AndNext conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
 
 ## Defining Rich Presence
 * `rich_presence_display(format_string, parameters...)`
