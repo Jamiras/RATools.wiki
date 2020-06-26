@@ -78,7 +78,7 @@ function never_using_alien_aim() =>
 * The `never(using_alien_aim())` will reset the flag if the player activates the cheat. 
 * The `unless(current_player() != 1)` clause prevents the `never(using_alien_aim())` clause from resetting the flag if one of the opponents activates the cheat. 
 * The `always_true()` clause pushes the rest of conditions into an alt group so the pause doesn't affect the logic in the core group.
-* The `always_false()` clause prevents the alt group being used to reset the game start flag from being true, so another alt group (usually the `always_true()` provided within) must be true for the achievement to trigger
+* The `always_false()` clause prevents the alt group that is being used to reset the game start flag from being true, so another alt group (usually the `always_true()` above) must be true for the achievement to trigger
 
 There's a lot of complex logic expressed in mostly-readable English. Additionally, it's packaged up in a function, so it can be reused on every achievement where the cheat protection is needed.
 
