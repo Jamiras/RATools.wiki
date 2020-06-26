@@ -66,6 +66,7 @@ And a function for cheat protection. If you're not familiar with the functionali
 function trigger_game_start() => word(0x04D6) == 0x0100 // round 1, 0 darts thrown
 
 function using_alien_aim() => byte(0x04DC) == 2
+
 function never_using_alien_aim() => 
     once(trigger_game_start()) &&
     (always_true() || 
@@ -74,7 +75,7 @@ function never_using_alien_aim() =>
 ```
 
 * The `once(trigger_game_start())` sets a flag when the game starts that must be true for the achievement to trigger. 
-* The `never(using_alien_aim())` will reset the flag is the player activates the cheat. 
+* The `never(using_alien_aim())` will reset the flag if the player activates the cheat. 
 * The `unless(current_player() != 1)` clause prevents the `never(using_alien_aim())` clause from resetting the flag if one of the opponents activates the cheat. 
 * The `always_true()` clause pushes the rest of conditions into an alt group so the pause doesn't affect the logic in the core group.
 * The `always_false()` clause prevents the alt group being used to reset the game start flag from being true, so another alt group (usually the `always_true()` provided within) must be true for the achievement to trigger
