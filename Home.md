@@ -3,11 +3,7 @@ RATools is a standalone executable designed to assist developers of the retroach
 ## Setup
 1) Download the executable from the [Releases](https://github.com/Jamiras/RATools/releases) page.
 2) Unzip it anywhere
-3) Edit the `RATools.ini`
-    * Change the `RACacheDirectory` value to point to one or more `RACache\Data` directories on your system (these appear under the official RA emulator directories. Multiple values are separated by semicolons.
-
-        `RACacheDirectory=E:\Games\RetroAchievements\RANes\RACache\Data;E:\Games\RetroAchievements\RASNes9X\RACache\Data`
-
-    * Set the `User` property to your RetroAchievements user name. This is currently only used for populating the Author field of generated achievements.
 4) Launch the `RATools.exe` executable
-5) Open the `Help` > `About` dialog to make sure RATools can find your specified directories.
+5) Open the `File` > `Settings` dialog
+   * Enter your username in the User Name field. This will be used to associate local achievements to your account. Achievements uploaded to the server will be associated to whatever account uploads them.
+   * Add one or more directories to the Emulator Directories list. These directories should each have an RACache subdirectory (do not select the RACache directory). When loading a script, one of these directories will be selected to write changes to when using `Update Local`.
