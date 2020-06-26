@@ -6,6 +6,7 @@
 * [Operators](Operators)
 * [Variables](Variables)
 * [Functions](Functions)
+  * [Trigger Functions](Trigger-Functions)
   * [Built-in Functions](Built-in-Functions)
   * [Achievement Functions](Achievement-Functions)
   * [Rich Presence Functions](Rich-Presence-Functions)
