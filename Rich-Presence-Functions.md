@@ -60,3 +60,5 @@ rich_presence_display("Playing Battle {0} in {1}",
     rich_presence_lookup("Landscape", current_landscape(), landscapes)
 )
 ```
+
+**NOTE**: To actually publish the script, you have to copy the script definition to the clipboard (there's a link on the viewer for the rich presence) and paste it into the appropriate field on the website.
