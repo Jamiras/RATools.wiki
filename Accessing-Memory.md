@@ -1,0 +1,29 @@
+The following built-in functions are provided for accessing memory:
+
+* `byte(address)` - the 8-bit value at the specified address
+* `word(address)` - the 16-bit value at the specified address
+* `tbyte(address)` - the 24-bit value at the specified address
+* `dword(address)` - the 32-bit value at the specified address
+* `bit0(address)` - the least significant bit of the specified address
+* `bit1(address)` - the second least significant bit of the specified address
+* `bit2(address)` - the third least significant bit of the specified address
+* `bit3(address)` - the fourth least significant bit of the specified address
+* `bit4(address)` - the fifth least significant bit of the specified address
+* `bit5(address)` - the sixth least significant bit of the specified address
+* `bit6(address)` - the seventh least significant bit of the specified address
+* `bit7(address)` - the most significant bit of the specified address
+* `bit(index, address)` - the `index`th bit of the specified address (`index` must be between 0 and 31)
+* `low4(address)` - the four least significant bits of the specified address
+* `high4(address)` - the four most significant bits of the specified address
+
+Additionally, you can wrap any of the above functions with these functions to modify the behavior:
+
+* `prev(accessor(address))` - the value of the specified address from the previous frame
+* `prior(accessor(address))` - the last differing value of the specified address
+* `bitcount(accessor(address))` - the number of non-zero bits at the specified address
+
+### Examples
+| Example | Description |
+| ------- | ----------- |
+| `word(0x1234) == 1000` | Would be true if the two-bytes at $1234 were `E8 03` (0x03E8 = 1000) |
+| `byte(0x4567) > prev(byte(0x4567))` | Would be true if the byte at $4567 is a larger value than it was in the previous frame |
