@@ -1,7 +1,7 @@
 | NOTE: This page has been split into several subpages. Please use the sidebar to navigate to the appropriate subpage. |
 | ------ |
 
-RAScript is a domain-specific language (DSL) that allows achievement developers for retroachievements.org the ability to design achievements using many of the modern conveniences provided by programming languages - such as variables, loops, and comments.
+RAScript is a domain-specific language (DSL) that allows achievement developers for [retroachievements.org](https://retroachievements.org) the ability to design achievements using many of the modern conveniences provided by programming languages - such as variables, loops, and comments.
 
 You can browse several examples in [Jamiras's repository](https://github.com/Jamiras/RAScripts).
 
