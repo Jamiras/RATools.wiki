@@ -1,6 +1,6 @@
 ## [Home](Home)
 
-## Script File Syntax
+## [Script File Syntax](Script-File-Syntax)
 
 * [Accessing Memory](Accessing-Memory)
 * [Operators](Operators)
