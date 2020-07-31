@@ -21,6 +21,7 @@ Additionally, you can wrap any of the above functions with these functions to mo
 * `prev(accessor(address))` - the value of the specified address from the previous frame
 * `prior(accessor(address))` - the last differing value of the specified address
 * `bitcount(accessor(address))` - the number of non-zero bits at the specified address
+* `bcd(accessor(address))` - converts a BCD-encoded value into a decimal value for leaderboard and rich presence values.
 
 ### Examples
 | Example | Description |
