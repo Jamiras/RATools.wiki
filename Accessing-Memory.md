@@ -15,12 +15,12 @@ The following built-in functions are provided for accessing memory:
 * `bit(index, address)` - the `index`th bit of the specified address (`index` must be between 0 and 31)
 * `low4(address)` - the four least significant bits of the specified address
 * `high4(address)` - the four most significant bits of the specified address
+* `bitcount(address)` - the number of non-zero bits at the specified address
 
 Additionally, you can wrap any of the above functions with these functions to modify the behavior:
 
 * `prev(accessor(address))` - the value of the specified address from the previous frame
 * `prior(accessor(address))` - the last differing value of the specified address
-* `bitcount(accessor(address))` - the number of non-zero bits at the specified address
 * `bcd(accessor(address))` - converts a BCD-encoded value to decimal for leaderboard and rich presence values.
 
 ### Examples
