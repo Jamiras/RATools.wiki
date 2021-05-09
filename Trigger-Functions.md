@@ -7,6 +7,8 @@ Shorthand for ```repeated(1, comparison)```. The specified `comparison` must hav
 ### ```tally(count, comparisons...)```
 Adds a Hit Target to the condition where multiple conditions may be true in the same frame. `comparison` may be an array of conditions, or multiple conditions passed as individual parameters. Each condition that is true on each frame will tally a Hit Count. Multiple Hit Counts may be tallied in the same frame. The overall tally must reach `count` for the trigger to fire. Once the Hit Target is met, the condition is considered true until it is reset.
 
+Individual conditions in the `comparisons` list may be wrapped in a `deduct()` function call, which causes any hits counted by the condition to be deducted from the overall tally.
+
 ### ```never(comparison)```
 This becomes a `ResetIf`. If the `comparison` is true, all Hit Counts in the trigger are reset to 0, and the trigger cannot fire.
 
@@ -25,3 +27,7 @@ When used in [rich presence](Rich-Presence-Functions) or [leaderboards](Leaderbo
 #### Using with complex conditions
 
 `comparison` may be a series of AND'd or OR'd conditions. This will cause `repeated`, `once`, and `measured` to generate a series of OrNext and AndNext conditions, and `never` and `unless` will generate a series of ResetIf/PauseIf conditions.
+
+### ```trigger_when(comparison)```
+
+This adds a `Trigger` flag to the comparison, which tells the runtime that the specified conditions are the last conditions that will be true for the achievement. When all other logical conditions are true, the runtime may display an indicator on-screen to let the user know they're close to completing an achievement. Should be used for tracking challenges, like defeating a boss without taking damage.
