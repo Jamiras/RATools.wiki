@@ -1,4 +1,4 @@
-### `achievement(title, description, points, trigger, [id], [published], [modified], [badge])`
+### `achievement(title, description, points, trigger, id=0, published="", modified="", badge="0")`
 
 Defines a new achievement with the specified `title` (string), `description` (string), `points` (integer), and `trigger`.
 
