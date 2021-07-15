@@ -38,3 +38,10 @@ Would set `stage_1_label` to "Stage 1 - Downtown"
 ### `length(object)`
 
 Returns the number of elements in a dictionary or array, or the number of characters in a string.
+
+
+### `range(start, stop, step=1)`
+
+Returns an array containing integers starting at `start` and continuing until `stop`. 
+
+If `step` is specified, the second item will be `start+step`, the third will be `start+step*2`, and so on until a value greater than `stop` would be generated. That value will be ignored. 
