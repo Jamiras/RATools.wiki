@@ -45,3 +45,39 @@ Returns the number of elements in a dictionary or array, or the number of charac
 Returns an array containing integers starting at `start` and continuing until `stop`. 
 
 If `step` is specified, the second item will be `start+step`, the third will be `start+step*2`, and so on until a value greater than `stop` would be generated. That value will be ignored. 
+
+
+### `any_of(inputs, predicate)`
+
+Returns an expression that will evaluate true if any of the `inputs` matches the `predicate`.
+
+`inputs` is an array or a dictionary. If a dictionary is provided, the keys will be passed to the `predicate`.
+
+`predicate` is a function that accepts a single input and returns an expression constructed from that input. The expressions returned by `predicate` are joined with `||`s.
+
+
+### `all_of(inputs, predicate)`
+
+Returns an expression that will evaluate true if all of the `inputs` matches the `predicate`.
+
+`inputs` is an array or a dictionary. If a dictionary is provided, the keys will be passed to the `predicate`.
+
+`predicate` is a function that accepts a single input and returns an expression constructed from that input. The expressions returned by `predicate` are joined with `&&`s.
+
+
+### `none_of(inputs, predicate)`
+
+Returns an expression that will evaluate true if all of the `inputs` do not match the `predicate`.
+
+`inputs` is an array or a dictionary. If a dictionary is provided, the keys will be passed to the `predicate`.
+
+`predicate` is a function that accepts a single input and returns an expression constructed from that input. The expressions returned by `predicate` are negated (`!`) and then joined with `&&`s.
+
+
+### `sum_of(inputs, predicate)`
+
+Returns an expression that will calculate the sum of the `inputs` modified by the `predicate`.
+
+`inputs` is an array or a dictionary. If a dictionary is provided, the keys will be passed to the `predicate`.
+
+`predicate` is a function that accepts a single input and returns an expression constructed from that input. The expressions returned by `predicate` are added together with `+`.
