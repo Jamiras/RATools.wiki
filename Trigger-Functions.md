@@ -31,3 +31,9 @@ When used in [rich presence](Rich-Presence-Functions) or [leaderboards](Leaderbo
 ### ```trigger_when(comparison)```
 
 This adds a `Trigger` flag to the comparison, which tells the runtime that the specified conditions are the last conditions that will be true for the achievement. When all other logical conditions are true, the runtime may display an indicator on-screen to let the user know they're close to completing an achievement. Should be used for tracking challenges, like defeating a boss without taking damage.
+
+### ```disable_when(comparison, [until])```
+
+This adds a `PauseIf` flag and a hit target to the comparison. If `comparison` is not a `repeated()` condition, the hit target will be 1, otherwise the hit target will come from the `repeated()` function call. When the hit target is met, the runtime will disable the achievement indefinitely. This is most often used to disable achievements while a cheat is active.
+
+If `until` is specified, it will generate a `ResetNextIf` condition attached to the `PauseIf`, which will clear the hit count when true, thereby re-enabling the achievement.
