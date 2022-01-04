@@ -4,7 +4,7 @@ Defines a leaderboard. `title` and `description` must be strings.
 
 `start`, `cancel`, and `submit` are trigger expressions similar to the [`achievement`](Achievement-Functions)'s `trigger` parameter.
 
-`value` is a memory accessor, arithmetic expression, or a function that evaluates to a memory accessor or arithmetic expression.
+`value` is a memory accessor, arithmetic expression, or a function that evaluates to a memory accessor or arithmetic expression. Multiple values may be defined by encasing them in a `max_of(a, b, ...)` function.
 
 `format` is one of the following:
 * `VALUE` - number (default)
