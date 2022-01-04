@@ -16,6 +16,12 @@ The following built-in functions are provided for accessing memory:
 * `low4(address)` - the four least significant bits of the specified address
 * `high4(address)` - the four most significant bits of the specified address
 * `bitcount(address)` - the number of non-zero bits at the specified address
+* `word_be(address)` - the 16-bit big-endian value at the specified address
+* `tbyte_be(address)` - the 24-bit big-endian value at the specified address
+* `dword_be(address)` - the 32-bit big-endian value at the specified address
+* `float(address)` - the 32-bit IEEE-754 floating point value at the specified address
+* `mbf32(address)` - the 32-bit Microsoft Binary Format floating point value at the specified address
+
 
 Additionally, you can wrap any of the above functions with these functions to modify the behavior:
 
