@@ -1,4 +1,4 @@
-### `leaderboard(title, description, start, cancel, submit, value, format)`
+### `leaderboard(title, description, start, cancel, submit, value, format="VALUE", id=0)`
 
 Defines a leaderboard. `title` and `description` must be strings.
 
@@ -15,4 +15,4 @@ Defines a leaderboard. `title` and `description` must be strings.
 * `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
 * `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
 
-**NOTE**: Leaderboards are not currently editable in the toolkit. As such, when a script generates a leaderboard, you have to go to the leaderboard definition in the left pane and copy the start/cancel/submit/value definitions to the clipboard and paste them into the web page for editing leaderboards.
+if `id` is provided when calling the `leaderboard` function, the script will generate a local leaderboard definition that the toolkit will merge into the existing leaderboard instead of putting as a separate local leaderboard.
