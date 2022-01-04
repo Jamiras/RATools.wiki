@@ -17,10 +17,12 @@ This becomes a `PauseIf`. The group containing the `PauseIf` is not processed wh
 
 `unless` has precedence over `never`. A paused group will not evaluate it's reset statements. If the `comparison` is a `repeated` condition, once the Hit Target has been met, the group will be "Pause Lock"ed until a `never` resets it's Hit Count from _another_ group. See also [Runtime Processing Notes](Runtime-Processing-Notes).
 
-### ```measured(comparison, [when])```
+### ```measured(comparison, when=always_true(), format="raw")```
 This adds a `Measured` flag to the comparison. If the `comparison` is `repeated`, the Measured value will be the current number of hits on the condition, and the measurement target will be the Hit Target for the condition. Otherwise, the Measured value will be the left side value and the measurement target will be the right side value (regardless of the comparison operation).
 
 When used in an [achievement](Achievement-Functions), Measurements are displayed in the overlay. Use the `when` parameter to specify a secondary condition that must be true for the Measured value to be reported (i.e. for achievements where the player must be using a specific character). If the `when` condition is false, the Measured value will be 0, regardless of the values in the associated memory. Both the `comparison` (and `when` condition if provided) must be true for the achievement to trigger.
+
+`format` may be set to `percent` to change the display in the overlay to report a percentage instead of the raw measured value (i.e. 75% instead of 3/4)
 
 When used in [rich presence](Rich-Presence-Functions) or [leaderboards](Leaderboard-Functions), the Measured value is captured and the measurement target is ignored.
 
@@ -32,7 +34,7 @@ When used in [rich presence](Rich-Presence-Functions) or [leaderboards](Leaderbo
 
 This adds a `Trigger` flag to the comparison, which tells the runtime that the specified conditions are the last conditions that will be true for the achievement. When all other logical conditions are true, the runtime may display an indicator on-screen to let the user know they're close to completing an achievement. Should be used for tracking challenges, like defeating a boss without taking damage.
 
-### ```disable_when(comparison, [until])```
+### ```disable_when(comparison, until=always_false())```
 
 This adds a `PauseIf` flag and a hit target to the comparison. If `comparison` is not a `repeated()` condition, the hit target will be 1, otherwise the hit target will come from the `repeated()` function call. When the hit target is met, the runtime will disable the achievement indefinitely. This is most often used to disable achievements while a cheat is active.
 
