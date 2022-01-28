@@ -81,10 +81,8 @@ rich_presence_display("{0}, {1} lives",
 )
 ```
 
-#### Compile the script
-Load the script into RATools using the `Compile Achievements` menu option. You will likely have to fix syntax errors. As each error is reported, correct it and reload the script.
-
-Copy the achievements to Local using the `Update Local` right+click menu item for each achievement. 
+#### Deploy the results
+Copy the achievements to Local using the `Update Local` right+click menu item for each achievement, or using the Update Local menu item to deploy multiple achievements at the same time.
 
 _NOTE_: the local rich presence will be overwritten any time you reload the ROM. When testing rich presence, you may have to switch back to RATools and `Update Local` to reapply the test script.
 
@@ -94,13 +92,13 @@ This is also a good time to capture any in-game art that you might want to use f
 * Load the achievements into the emulator. Depending on your toolkit version, you could use the `Refresh from Disk` button or reload the game from the `Recent` menu.
 * Activate them.
 
-As you approach an achievement, create a SaveState. 
-* If the achievement doesn't trigger properly, update the script, recompile, update local, refresh the emulator, load the SaveState, reactivate the achievement, and reattempt it. Repeat until the achievement does trigger properly.
+As you approach an achievement, create a Save State. 
+* If the achievement doesn't trigger properly, update the script, recompile, update local, refresh the emulator, load the Save State, reactivate the achievement, and reattempt it. Repeat until the achievement does trigger properly.
 * If the achievement triggers when a value changes to 0 or 255 (boss achievements usually have this), then you should try resetting the game while the achievement is in progress. Resetting sometimes zeroes out memory values. Fix and retry if necessary.
 
 After passing an achievement, you should reactivate it in case it might be triggered incorrectly at a later point. This is particularly important in games where the stages may be non-linear or accessed via a password or cheat code.
 
-Periodically check the Rich Presence value using the `Parse Rich Presence` menu option. This loads the file from disk each time you do it, so you can make changes in RATools, `Update Local`, and immediately `Parse Rich Presence` again.
+Periodically check the Rich Presence value using the `Parse Rich Presence` menu option. This loads the file from disk each time you do it, so you can make changes in RATools, `Update Local`, and immediately `Parse Rich Presence` again. If you leave the `Rich Presence Monitor` open, it will automatically detect changes to the file and reload.
 
 #### Perform sanity checks
 Once all the achievements appear to be functioning normally by themselves, you should look for common problems:
@@ -116,26 +114,25 @@ to reach a target total number of points.
 
 #### Upload badges for each achievement
 * Badges should have the same width and height, but can be any size. The server will scale them to 32x32, 64x64, and 128x128.
-* There is currently no way to update an existing badge. Uploading a new badge for an achievement will create a new badge, leaving the old badge orphaned. As such, you shouldn't upload temporary badges, or upload until you've finalized a badge.
+* Badges must be attached using the emulator. After attaching badges, save in the emulator, then refresh the script to pick up the badges so they aren't lost when using `Update Local` later.
 
 #### Beta playthrough
-Play through the game again. Achievements are expected to be functional, but may still have some issues. SaveStates are still recommended in case any issues are found. If issues are found, correct and retest just like before. Depending on the number and complexity of fixes made at this time, you may want to play through the game again.
+Play through the game again. Achievements are expected to be functional, but may still have some issues. Save States are still recommended in case any issues are found. If issues are found, correct and retest just like before. Depending on the number and complexity of fixes made at this time, you may want to play through the game again.
 
 ## Publishing the achievements
 Once you feel the achievements are functional and correct, you can upload them to the server.
+
 #### Promote to Unofficial
 Achievements must be promoted to Unofficial using the emulator.
 * Unofficial achievements can be earned by users by selecting the Unofficial set from within the emulator. They give points to the user, but don't actually appear on the game page or under the recently played game in the user's profile.
-* At this point, changes to the achievement have to be done in the emulator as RATools doesn't currently call the API directly.
-* Both these points make it very desirable to have the achievements as close to final as possible before promoting to Unofficial.
+* After this point, to make further modifications to the achievements from RATools, you have to set the `id=XXXXX` parameter in the achievement call so it can associate the locally modified achievement to the published one.
 
 #### Play through the game again
 Play using the Unofficial achievements with Hardcore mode on.
 * Hopefully, no further issues are found. But if they are, fix the achievement in the script, recompile it, and manually update the Unofficial achievement.
 
 #### Promote to Core
-After completing about 90% of the set, promote it to Core for the last few achievements.
-* If you master the set in Unofficial, you don't get the badge.
+When you're sure your game is ready, promote it to Core so people can officially earn the achievements.
 
 #### Announce changes
-Post to the official forum thread indicating that the set is ready for public consumption.
+Post to the official forum thread indicating that the set is ready for public consumption. Also post in the `#achievement-news` channel in discord.
