@@ -1,4 +1,4 @@
-### `leaderboard(title, description, start, cancel, submit, value, format="VALUE", id=0)`
+### `leaderboard(title, description, start, cancel, submit, value, format="VALUE", lower_is_better=false, id=0)`
 
 Defines a leaderboard. `title` and `description` must be strings.
 
@@ -14,5 +14,7 @@ Defines a leaderboard. `title` and `description` must be strings.
 * `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
 * `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
 * `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
+
+if `lower_is_better` is `true`, lower scores will be ranked higher in the leaderboard.
 
 if `id` is provided when calling the `leaderboard` function, the script will generate a local leaderboard definition that the toolkit will merge into the existing leaderboard instead of putting as a separate local leaderboard.
