@@ -4,6 +4,7 @@
 * `left * right` - multiplies numerical values
 * `left / right` - divides the first value by the second value, the remainder is discarded
 * `left % right` - calculates the remainder when the first value is divided by the second value
+* `left & right` - captures the bits that are non-zero in both values (bitwise and)
 
 ## Comparisons
 * `left == right` - the two values are equal
@@ -25,12 +26,13 @@
 #### Order of Operations
 Operators are evaluated in this order (within a level, operators are evaluated left to right as they're read from the expression):
 * Parentheses
-* Multiplication, division, and modulus
-* Addition and subtraction
+* Logical Not
+* Multiplication, Division, and Modulus
+* Addition and Subtraction
+* Bitwise And
 * Comparisons
-* Not
-* And
-* Or
+* Logical And
+* Logical Or
 
 The following statement:
 `N + M * A < B && C > X || D / G * H > Y + Z`
