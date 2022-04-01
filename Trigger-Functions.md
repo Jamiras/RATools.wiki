@@ -9,7 +9,7 @@ Adds a Hit Target to the condition where multiple conditions may be true in the 
 
 Individual conditions in the `comparisons` list may be wrapped in a `deduct()` function call, which causes any hits counted by the condition to be deducted from the overall tally.
 
-If `count` is zero, the overall condition will become true as soon as any individual comparison is true. This is mostly used when building leaderboard value clauses using the `measured` function.
+If `count` is zero, the overall condition will become true as soon as any individual comparison is true. This is mostly used when building leaderboard value clauses using the `measured` function as it provides an unbounded counting of the subclauses.
 
 ### ```never(comparison)```
 This becomes a `ResetIf`. If the `comparison` is true, all Hit Counts in the trigger are reset to 0, and the trigger cannot fire.
