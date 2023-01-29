@@ -5,6 +5,8 @@
 * `left / right` - divides the first value by the second value, the remainder is discarded
 * `left % right` - calculates the remainder when the first value is divided by the second value
 * `left & right` - captures the bits that are non-zero in both values (bitwise and)
+* `left ^ right` - captures bits differ between values (bitwise xor)
+* `~left` - inverts the bits of the value
 
 ## Comparisons
 * `left == right` - the two values are equal
