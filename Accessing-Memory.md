@@ -21,6 +21,7 @@ The following built-in functions are provided for accessing memory:
 * `dword_be(address)` - the 32-bit big-endian value at the specified address
 * `float(address)` - the 32-bit IEEE-754 floating point value at the specified address
 * `mbf32(address)` - the 32-bit Microsoft Binary Format floating point value at the specified address
+* `mbf32_le(address)` - the 32-bit Microsoft Binary Format floating point value (in little-endian form) at the specified address
 
 
 Additionally, you can wrap any of the above functions with these functions to modify the behavior:
