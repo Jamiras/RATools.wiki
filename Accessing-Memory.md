@@ -35,3 +35,18 @@ Additionally, you can wrap any of the above functions with these functions to mo
 | ------- | ----------- |
 | `word(0x1234) == 1000` | Would be true if the two-bytes at $1234 were `E8 03` (0x03E8 = 1000) |
 | `byte(0x4567) > prev(byte(0x4567))` | Would be true if the byte at $4567 is a larger value than it was in the previous frame |
+
+## String matching
+Additionally, you can match memory to strings assuming they're encoded using ASCII (7-bit latin characters) or Unicode (16-bit international alphabets).
+* `ascii_string_equals(address, string, length=0x7FFFFFFF)`
+* `unicode_string_equals(address, string, length=0x7FFFFFFF)`
+
+These matches `length` characters starting at `address`. If `length` is unspecified, the length of the string is used.
+
+### Examples
+| Example | Returns | Notes |
+| ------- | ------- | ----- |
+| `ascii_string_equals(0x1234, "Hi")` | word(0x1234) == 0x6948 | Implicit length of string (2) used |
+| `ascii_string_equals(0x1234, "World", 6)` | dword(0x1234) == 0x6c726f57 && word(0x1238) == 0x0064 | Explicit length includes null terminator |
+| `ascii_string_equals(0x1234, "World", 3)` | tbye(0x1234) == 0x726f57 | Explicit length only checks part of the string |
+| `unicode_string_equals(0x1234, "Hi")` | dword(0x1234) == 0x00690048 | Unicode characters are 16-bits each |
