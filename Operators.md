@@ -30,6 +30,8 @@ Operators are evaluated in this order (within a level, operators are evaluated l
 * Multiplication, Division, and Modulus
 * Addition and Subtraction
 * Bitwise And
+* Bitwise XOR
+* Bitwise invert
 * Comparisons
 * Logical And
 * Logical Or
