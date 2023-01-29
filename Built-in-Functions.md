@@ -35,6 +35,19 @@ stage_1_label = format("Stage {0} - {1}", 1, stage_names[1])
 Would set `stage_1_label` to "Stage 1 - Downtown"
 
 
+### `substring(string, offset, length=0x7FFFFFFF)`
+
+Returns `length` characters of `string`, starting at `offset` (0-based). A negative offset indicates the returned value should start that far from the end of the string. A negative length indicates the returned value should stop that far from the end of the string.
+
+```
+bc  = substring("abcdef", 1, 2)  // take two characters starting at index 1
+def = substring("abcdef", 3)     // take all remaining characters starting at index 3
+e   = substring("abcdef", -2, 1) // starting two from end, take one character
+cd  = substring("abcdef", 2, -2) // starting at index 2, take all but two characters
+```
+
+If the `offset` or `length` parameters extend beyond the length of the string, only characters at indices within the string will be returned. If all captured characters would be outside the string, an empty string is returned.
+
 ### `length(object)`
 
 Returns the number of elements in a dictionary or array, or the number of characters in a string.
