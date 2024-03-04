@@ -19,8 +19,9 @@ For each placeholder a parameter must be defined using a `rich_presence_value` o
 * `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
 * `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
 * `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
-* `FLOAT1` ... `FLOAT6` - the value is formatted to N digits after the decimal (Float1 = 1 digit after the decimal, Float3 = 3 digits after the decimal, etc).
-
+* `FLOAT1` ... `FLOAT6` - the value is formatted to N digits after the decimal (FLOAT1 = 1 digit after the decimal, FLOAT3 = 3 digits after the decimal, etc).
+* `FIXED1` ... `FIXED3` - the value is formatted with a decimal point N spaces from the end (FIXED1 = 1 digit after the decimal).
+* `TENS`, `HUNDREDS`, `THOUSANDS` - the value is padded with additional 0s after the end of the value.
 
 ### `rich_presence_lookup(name, expression, dictionary, [fallback])`
 
@@ -57,6 +58,7 @@ rich_presence_display("{0}, {1} lives",
 * `ASCIIChar` - the value is converted to a character using the ASCII lookup table
 * `UnicodeChar` - the value is converted to a character using the UCS2 (16-bit unicode) lookup table
 * `Float1` ... `Float6` - the value is formatted to N digits after the decimal (Float1 = 1 digit after the decimal, Float3 = 3 digits after the decimal, etc).
+* `Fixed1` ... `Fixed3` - the value is formatted with a decimal point N spaces from the end (Fixed1 = 1 digit after the decimal).
 
 `expression` is a [memory accessor](Accessing-Memory), [arithmetic expression](https://github.com/Jamiras/RATools/wiki/Operators#arithmetic-operations), or a function that evaluates to a memory accessor or arithmetic expression.
 
