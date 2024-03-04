@@ -38,15 +38,18 @@ Additionally, you can wrap any of the above functions with these functions to mo
 
 ## String matching
 Additionally, you can match memory to strings assuming they're encoded using ASCII (7-bit latin characters) or Unicode (16-bit international alphabets).
-* `ascii_string_equals(address, string, length=0x7FFFFFFF)`
-* `unicode_string_equals(address, string, length=0x7FFFFFFF)`
+* `ascii_string_equals(address, string, length=0x7FFFFFFF, transform=a=>a)`
+* `unicode_string_equals(address, string, length=0x7FFFFFFF, transform=a=>a)`
 
-These matches `length` characters starting at `address`. If `length` is unspecified, the length of the string is used.
+These matches `length` characters starting at `address`. If `length` is unspecified, the length of the string is used. 
+
+`transform` allows the caller to wrap the generated logic in `prev` or `prior` (i.e. `transform = a => prev(a)`). The expression passed to the `transform` function may be multiple bytes (i.e. `dword(address)`) as the comparison is broken into chunks.
 
 ### Examples
 | Example | Returns | Notes |
 | ------- | ------- | ----- |
 | `ascii_string_equals(0x1234, "Hi")` | word(0x1234) == 0x6948 | Implicit length of string (2) used |
 | `ascii_string_equals(0x1234, "World", 6)` | dword(0x1234) == 0x6c726f57 && word(0x1238) == 0x0064 | Explicit length includes null terminator |
+| `ascii_string_equals(0x1234, "World", 6, transform= a=>prev(a))` | prev(dword(0x1234)) == 0x6c726f57 && prev(word(0x1238)) == 0x0064 | `transform` wraps each chunk |
 | `ascii_string_equals(0x1234, "World", 3)` | tbye(0x1234) == 0x726f57 | Explicit length only checks part of the string |
 | `unicode_string_equals(0x1234, "Hi")` | dword(0x1234) == 0x00690048 | Unicode characters are 16-bits each |
