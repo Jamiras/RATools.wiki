@@ -1,4 +1,4 @@
-### `achievement(title, description, points, trigger, id=0, published="", modified="", badge="0")`
+### `achievement(title, description, points, trigger, id=0, published="", modified="", badge="0", type="")`
 
 Defines a new achievement with the specified `title` (string), `description` (string), `points` (integer), and `trigger`.
 
@@ -9,6 +9,14 @@ if `id` is provided when calling the `achievement` function, the script will gen
 `badge` can be used to specify the image associated to the achievement. The value is the ID of the badge (already on the server). RATools will not upload a badge for you.
 
 `published` and `modified` are unused parameters that are populated when generating a script from existing achievements.
+
+`type` specifies the classification of the achievement. Valid values are:
+| value | type |
+| ---- | ---- |
+| `""` | Standard (unflagged) |
+| `"missable"` | Missable |
+| `"progression"` | Progression |
+| `"win_condition"` | Win condition |
 
 #### Example
 ```
