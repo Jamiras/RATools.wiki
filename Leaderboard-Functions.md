@@ -14,6 +14,10 @@ Defines a leaderboard. `title` and `description` must be strings.
 * `MILLISECS` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
 * `MINUTES` - the value is a number of minutes that should be formatted as `HHhMM`
 * `SECS_AS_MINS` - the value is a number of seconds that should be formatted as `HHhMM`
+* `FLOAT1` ... `FLOAT6` - the value is formatted to N digits after the decimal (FLOAT1 = 1 digit after the decimal, FLOAT3 = 3 digits after the decimal, etc).
+* `FIXED1` ... `FIXED3` - the value is formatted with a decimal point N spaces from the end (FIXED1 = 1 digit after the decimal).
+* `TENS`, `HUNDREDS`, `THOUSANDS` - the value is padded with additional 0s after the end of the value.
+
 
 if `lower_is_better` is `true`, lower scores will be ranked higher in the leaderboard.
 
