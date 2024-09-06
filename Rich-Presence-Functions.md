@@ -53,7 +53,7 @@ rich_presence_display("{0}, {1} lives",
 * `Number` - number (default)
 * `Score` - number padded with leading 0s to 6 digits
 * `Seconds` - the value is a number of seconds that should be formatted as `MM:SS`
-* `Centisecs` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
+* `Centiseconds` - the value is a number of hundredths of a second and will be displayed as `MM:SS.FF`
 * `Minutes` - the value is a number of minutes that should be formatted as `HHhMM`
 * `ASCIIChar` - the value is converted to a character using the ASCII lookup table
 * `UnicodeChar` - the value is converted to a character using the UCS2 (16-bit unicode) lookup table
