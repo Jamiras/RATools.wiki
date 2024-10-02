@@ -22,6 +22,8 @@ The following built-in functions are provided for accessing memory:
 * `float(address)` - the 32-bit IEEE-754 floating point value at the specified address
 * `mbf32(address)` - the 32-bit Microsoft Binary Format floating point value at the specified address
 * `mbf32_le(address)` - the 32-bit Microsoft Binary Format floating point value (in little-endian form) at the specified address
+* `double32(address)` - the 32 most significant bits of a 64-bit double at the specified address
+* `double32_be(address)` - the 32 most significant bits of a 64-bit double (in big-endian form). Note: specified address should be offset for the most significant bits.
 
 
 Additionally, you can wrap any of the above functions with these functions to modify the behavior:
