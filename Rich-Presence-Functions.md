@@ -23,7 +23,7 @@ For each placeholder a parameter must be defined using a `rich_presence_value` o
 * `FIXED1` ... `FIXED3` - the value is formatted with a decimal point N spaces from the end (FIXED1 = 1 digit after the decimal).
 * `TENS`, `HUNDREDS`, `THOUSANDS` - the value is padded with additional 0s after the end of the value.
 
-### `rich_presence_lookup(name, expression, dictionary, [fallback])`
+### `rich_presence_lookup(name, expression, dictionary, fallback="")`
 
 `name` is the name to associate to the placeholder. 
 
@@ -46,6 +46,33 @@ rich_presence_display("{0}, {1} lives",
     rich_presence_value("Lives", lives())
 )
 ```
+
+### `rich_presence_ascii_string_lookup(name, address, dictionary, fallback="")`
+
+Creates a unique mapping from the keys of `dictionary` to match an ASCII string at `address` and constructs a rich presence lookup.
+
+`name` is the name to associate to the placeholder. 
+
+`address` is the address of the ASCII string. If a memory accessor is passed, it's assumed to be a pointer to the ASCII string.
+
+`dictionary` is the key to value map used to map the ASCII string at `address` to a display string.
+
+`fallback` is an optional parameter that tells the display string what to display if the ASCII string isn't found in the dictionary. If not specified, empty string "" will be displayed when a value is not found in the dictionary.
+
+#### Example
+
+```
+function lives() => byte(0x05D4) + 1
+function stage_buffer_address => 0x003A // 8-byte ASCII string
+
+stages = { "LVL_DTWN": "Downtown", "LVL_SWRS": "Sewers" }
+
+rich_presence_display("{0}, {1} lives",
+    rich_presence_ascii_string_lookup("Stage", stage_buffer_address, stages),
+    rich_presence_value("Lives", lives())
+)
+```
+
 
 ### `rich_presence_macro(macro, expression)`
 
