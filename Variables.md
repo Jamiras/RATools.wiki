@@ -16,15 +16,7 @@ The expression will not be evaluated until the variable is used, which allows va
 ## Arrays
 * `name = [ value1, value2 ]`
 
-An array is a variable that stores multiple values. Arrays are accessed using square brackets. Indices are zero-based, so to access the first item of the array, use `name[0]`.
-
-* `array_push(array, value)`
-
-Appends `value` to the end of the array.
-
-* `array_pop(array)`
-
-Removes and returns the last `value` from an array. If the array is empty, integer 0 is returned. You can use `length()` to determine if the array is empty before calling `array_pop`.
+An array is a variable that stores multiple values. Arrays are accessed using square brackets. Indices are zero-based, so to access the first item of the array, use `name[0]`. To modify the array, use `array_push` and `array_pop`.
 
 #### Example
 ```
