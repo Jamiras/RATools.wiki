@@ -63,12 +63,12 @@ Creates a unique mapping from the keys of `dictionary` to match an ASCII string 
 
 ```
 function lives() => byte(0x05D4) + 1
-function stage_buffer_address => 0x003A // 8-byte ASCII string
+function stage_buffer_address() => 0x003A // 8-byte ASCII string
 
 stages = { "LVL_DTWN": "Downtown", "LVL_SWRS": "Sewers" }
 
 rich_presence_display("{0}, {1} lives",
-    rich_presence_ascii_string_lookup("Stage", stage_buffer_address, stages),
+    rich_presence_ascii_string_lookup("Stage", stage_buffer_address(), stages),
     rich_presence_value("Lives", lives())
 )
 ```
