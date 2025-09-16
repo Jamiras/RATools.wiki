@@ -51,3 +51,33 @@ for key in my_dict:
    do_something(key, my_dict[key])
 ```
 This creates a dictionary with two entries, then adds another entry. Later, the dictionary is iterated and a helper function is called three times (once for each entry in the dictionary).
+
+## Classes
+* `name = ClassName(parameter1, parameter2)`
+
+A class is a collection of variables and functions that can access those variables.
+
+Before a class instance can be constructed, the class must be defined.
+
+Any variables defined within the class become fields of the class with values unique to each class instance. Any functions defined within the class have access to the class instance variables and functions through the `this.` keyword. Things outside of the class have access to the class instance variables and functions through the class instance.
+```
+class ClassName
+{
+    parameter1 = 2
+    parameter2 = 4
+
+    function func(n) => this.parameter2 * n
+}
+
+t1 = ClassName()                    // new instance with default values
+t2 = ClassName(3, 9)                // new instance with specific values (parameters must be in the same order as variables in the definition)
+t3 = ClassName(parameter2 = 11)     // new instance with default parameter1 but custom parameter2
+
+x = t1.func(6)                      // x = 24 (4 * 6)
+y = t2.func(6)                      // y = 54 (9 * 6)
+z = t3.func(6)                      // z = 66 (11 * 6)
+
+a = t1.parameter1 + t2.parameter1   // a = 5 (2 + 3)
+```
+
+Static methods and inheritance are not currently supported.
