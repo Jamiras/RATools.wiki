@@ -1,4 +1,4 @@
-### `leaderboard(title, description, start, cancel, submit, value, format="VALUE", lower_is_better=false, id=0)`
+### `leaderboard(title, description, start, cancel, submit, value, format="VALUE", lower_is_better=false, id=0, set=0)`
 
 Defines a leaderboard. `title` and `description` must be strings.
 
@@ -22,3 +22,5 @@ Defines a leaderboard. `title` and `description` must be strings.
 if `lower_is_better` is `true`, lower scores will be ranked higher in the leaderboard.
 
 if `id` is provided when calling the `leaderboard` function, the script will generate a local leaderboard definition that the toolkit will merge into the existing leaderboard instead of putting as a separate local leaderboard.
+
+`set` specifies the unique identifier of the [achievement set](Achievement-Functions#achievement_settitle-typebonus-id0-game_id0) the leaderboard should be partitioned into.
