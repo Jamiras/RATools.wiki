@@ -1,5 +1,7 @@
 While RATools is a Windows-only application due to its dependence on WPF, it can be run in Linux.
 
+NOTE: These commands were tested on a fresh install of Ubuntu 24.04 in a VM. There might be slight differences for other operating systems, or if other software has already been installed.
+
 ## From the command line
 
 The easiest way is to use your favorite editor to actually edit the script, then use `rascript-cli` to process the script.
@@ -38,7 +40,6 @@ $ wine RATools.exe
 $ wine ~/Downloads/windowsdesktop-runtime-10.0.5-win-x64.exe
 $ wine RATools.exe
 ```
-NOTE: These commands were tested on a fresh install of Ubuntu 24.04 in a VM. There might be slight differences for other operating systems, or if other software has already been installed.
 
 If you notice the editor is not using a fixed width font, you'll need to install the Consolas font files:
 ```
