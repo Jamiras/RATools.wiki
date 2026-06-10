@@ -39,6 +39,22 @@ Additionally, you can wrap any of the above functions with these functions to mo
 | `word(0x1234) == 1000` | Would be true if the two-bytes at $1234 were `E8 03` (0x03E8 = 1000) |
 | `byte(0x4567) > prev(byte(0x4567))` | Would be true if the byte at $4567 is a larger value than it was in the previous frame |
 
+## Remember
+
+RATools will automatically construct `Remember` chains when necessary for complex math, but you can manually request it to use `Remember` by wrapping a memory accessor in `remembered()`. The `remembered()` function will capture the parameter with a `Remember` condition and generate a `{recall}` accessor when building the trigger. For additional calls to `remembered()`, an additional `Remember` clause will not be generated if the captured parameter matches the last output `Remember`.
+
+### Example
+```
+start_of_struct = remembered(really_long_pointer_chain())
+achievement("Example", "Example", 5,
+    trigger = dword(start_of_struct + 8) == 6 && 
+              dword(start_of_struct) == 16 &&
+              dword(start_of_struct + 20) > prev(dword(start_of_struct + 20))
+)
+```
+
+Would generate code that would remember the really long pointer chain, then use `{recall}` to reference the pointer in three conditions.
+
 ## String matching
 Additionally, you can match memory to strings assuming they're encoded using ASCII (7-bit latin characters) or Unicode (16-bit international alphabets).
 * `ascii_string_equals(address, string, length=0x7FFFFFFF, transform=a=>a)`
