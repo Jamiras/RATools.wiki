@@ -24,3 +24,39 @@ if `lower_is_better` is `true`, lower scores will be ranked higher in the leader
 if `id` is provided when calling the `leaderboard` function, the script will generate a local leaderboard definition that the toolkit will merge into the existing leaderboard instead of putting as a separate local leaderboard.
 
 `set` specifies the unique identifier of the [achievement set](Achievement-Functions#achievement_settitle-typebonus-id0-game_id0) the leaderboard should be partitioned into.
+
+### `max_of(...)`
+
+Returns the highest value from a set of individual values. Usually used with `measured(..., when=...)` to capture different values at different times.
+
+Can only be used within a leaderboard() `value` clause or [rich_presence_value](Rich-Presence-Functions#rich_presence_valuename-expression-format)() `expression` clause.
+
+#### Example
+
+```
+leaderboard("Fast Lap", "Get the fastest lap",
+    start = complete_race(),
+    submit = complete_race(),
+    cancel = always_false(),
+    value = max_of(
+        lap_time(1),
+        lap_time(2),
+        lap_time(3),
+        lap_time(4)
+    ),
+    format="MILLISECS",
+    lower_is_better=true
+)
+```
+
+```
+leaderboard("Highest Score", "Get the highest score",
+    start = start_game(),
+    submit = finish_game() || game_over(),
+    cancel = always_false(),
+    value = max_of(
+        measured(player1_score(), when=mode() == mode_single_player),
+        measured(coop_score(), when=mode() == mode_coop)
+    ),
+    format="SCORE"
+```
