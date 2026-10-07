@@ -22,7 +22,7 @@ The first comment is assumed to be the game name. Somewhere in the next few line
 
 #### Specifying a minimum RAIntegration version
 
-By default, RATools will try to generate achievement code using the oldest functionality available for the largest compatibility with old versions of emulators. For example, if your logic is only comparisons, and you have an achievement with a large number of ORs in it, it will cross-multiply those OR clusters into Alt Groups to support versions of emulators that don't have OrNext. If something in your script is using a syntax feature that's at least as recent as OrNext (like Trigger), then it is more likely to use OrNext over creating Alt groups. It may still create Alt groups for simply OR clauses.
+By default, RATools will try to generate achievement code using the oldest functionality available for the largest compatibility with old versions of emulators. For example, if your logic is only comparisons, and you have an achievement with a large number of ORs in it, it will cross-multiply those OR clusters into Alt Groups to support versions of emulators that don't have OrNext. If something in your script is using a syntax feature that's at least as recent as OrNext (like Trigger), then it is more likely to use OrNext over creating Alt groups. It may still create Alt groups for simple OR clauses.
 
 To specify a minimum feature set without actually using it, you can use the `#MinimumVersion` header comment. It can go anywhere in the first set of comments after the game title. For consistency, it's recommended to keep the `#ID` next to the title.
 
